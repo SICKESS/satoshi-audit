@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SATOSHI SERVICES — Audit gratuit express</title>
+<style>
+  :root{--bleu:#0b3d91;--bleu2:#1565c0;--vert:#00a86b;--gris:#f4f6fa;--bord:#cfd8e6;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--gris);color:#12203a;}
+  header{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;padding:18px 16px;}
+  header h1{margin:0;font-size:18px;}
+  header p{margin:6px 0 0;font-size:13px;opacity:.92;}
+  main{max-width:640px;margin:0 auto;padding:14px;}
+  .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(10,30,80,.07);}
+  .card h2{font-size:15px;margin:0 0 10px;color:var(--bleu);}
+  label{display:block;font-size:13px;margin:10px 0 4px;font-weight:600;}
+  input[type=text],select{width:100%;padding:12px;border:1px solid var(--bord);border-radius:10px;font-size:16px;background:#fff;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .chip{border:1px solid var(--bord);background:#fff;border-radius:20px;padding:10px 14px;font-size:14px;cursor:pointer;user-select:none;}
+  .chip.on{background:var(--bleu);color:#fff;border-color:var(--bleu);}
+  button.go{width:100%;padding:16px;border:0;border-radius:12px;background:var(--vert);color:#fff;font-size:17px;font-weight:700;cursor:pointer;}
+  button.wa{width:100%;padding:15px;border:0;border-radius:12px;background:#25d366;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;}
+  button.ghost{width:100%;padding:12px;border:1px solid var(--bord);border-radius:12px;background:#fff;color:var(--bleu);font-weight:600;cursor:pointer;margin-top:8px;}
+  #resultat{display:none;}
+  .score{font-size:38px;font-weight:800;color:var(--bleu);}
+  .badge{display:inline-block;padding:6px 13px;border-radius:20px;font-weight:700;font-size:14px;}
+  .chaud{background:#ffe1e1;color:#b30000;}.tiede{background:#fff4d6;color:#8a6100;}.froid{background:#e6eefc;color:#334e7d;}
+  .reco{background:var(--gris);border-left:4px solid var(--vert);padding:12px;border-radius:8px;margin-top:10px;}
+  textarea{width:100%;height:170px;font-size:13px;padding:10px;border:1px solid var(--bord);border-radius:10px;}
+  .muted{font-size:12px;color:#5b6b85;}
+  .bar{height:10px;background:#e6eefc;border-radius:6px;overflow:hidden;margin-top:6px;}
+  .bar span{display:block;height:100%;background:var(--vert);width:0;transition:width .3s;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Audit gratuit express — SATOSHI SERVICES</h1>
+  <p>L'IA qui travaille pour vous · 07 47 84 38 75 · @satoshiservices</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Bienvenue</h2>
+    <p style="font-size:14px;margin:0 0 6px;">10 questions, 2 minutes. À la fin, vous verrez votre résultat et pourrez
+    nous l'envoyer d'un seul geste sur WhatsApp.</p>
+    <p class="muted">Vos réponses <b>restent sur votre téléphone</b> : rien n'est envoyé tant que vous ne cliquez pas sur
+    « Envoyer sur WhatsApp ». Données à usage commercial uniquement (loi n° 2013-450).</p>
+  </div>
+
+  <div class="card">
+    <h2>1. Vous</h2>
+    <label>Nom et prénoms</label><input type="text" id="nom" placeholder="Ex. Kouassi Aya">
+    <label>Entreprise</label><input type="text" id="entreprise" placeholder="Ex. Boutique Aya Mode">
+    <label>Activité</label><input type="text" id="activite" placeholder="Ex. vente de vêtements">
+  </div>
+
+  <div class="card">
+    <h2>2. Votre taille</h2>
+    <label>Personnes qui travaillent</label>
+    <select id="effectif"><option value="1">1 (seul)</option><option value="3">2 à 5</option><option value="10">6 à 20</option><option value="25">plus de 20</option></select>
+    <label>Clients par jour (environ)</label>
+    <select id="clients"><option value="1">moins de 10</option><option value="2">10 à 50</option><option value="3">50 à 200</option><option value="4">plus de 200</option></select>
+  </div>
+
+  <div class="card">
+    <h2>3. Vos outils aujourd'hui</h2>
+    <div class="chips" id="outils">
+      <div class="chip" data-v="cahier">Cahier / papier</div><div class="chip" data-v="excel">Excel</div>
+      <div class="chip" data-v="whatsapp">WhatsApp</div><div class="chip" data-v="logiciel">Logiciel de gestion</div>
+      <div class="chip" data-v="rien">Rien de précis</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Ce qui vous coûte le plus</h2>
+    <p class="muted">Cochez tout ce qui vous concerne.</p>
+    <div class="chips" id="diffs">
+      <div class="chip" data-v="repondre" data-p="3">Répondre aux mêmes questions clients</div>
+      <div class="chip" data-v="rate" data-p="3">Je rate des commandes / messages</div>
+      <div class="chip" data-v="impayes" data-p="3">Je ne sais pas qui me doit de l'argent</div>
+      <div class="chip" data-v="stock" data-p="2">Je ne sais pas où j'en suis du stock</div>
+      <div class="chip" data-v="repete" data-p="2">Je refais les mêmes tâches à la main</div>
+      <div class="chip" data-v="rapports" data-p="2">Je fais mes rapports à la main</div>
+      <div class="chip" data-v="chiffres" data-p="3">Je ne vois pas clair dans mes chiffres</div>
+      <div class="chip" data-v="attente" data-p="2">Mes clients attendent trop la réponse</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5. Urgence et budget</h2>
+    <label>Heures perdues par semaine</label>
+    <select id="heures"><option value="1">moins de 5 h</option><option value="2">5 à 15 h</option><option value="3">15 à 30 h</option><option value="4">plus de 30 h</option></select>
+    <label>Quand voulez-vous démarrer ?</label>
+    <select id="urgence"><option value="1">Pas pressé</option><option value="2">Dans le mois</option><option value="3">Tout de suite</option></select>
+    <label>Budget pour démarrer</label>
+    <select id="budget"><option value="1">moins de 100 000 FCFA</option><option value="3">100 000 à 500 000 FCFA</option><option value="4">plus de 500 000 FCFA</option><option value="2">À discuter</option></select>
+  </div>
+
+  <div class="card"><button class="go" onclick="analyser()">Voir mon résultat</button></div>
+
+  <div class="card" id="resultat">
+    <h2>Votre résultat</h2>
+    <div class="score" id="scoreVal">0</div>
+    <div class="muted">Score (sur 100)</div>
+    <div class="bar"><span id="barre"></span></div>
+    <p id="qualif" style="margin-top:12px;"></p>
+    <div class="reco" id="reco"></div>
+    <label>Récapitulatif à nous envoyer</label>
+    <textarea id="recap" readonly></textarea>
+    <button class="wa" onclick="envoyerWhatsApp()">Envoyer sur WhatsApp</button>
+    <button class="ghost" onclick="copier()">Copier le récapitulatif</button>
+    <p class="muted" id="noteEnvoi" style="text-align:left;margin-top:10px;"></p>
+  </div>
+
+  <p class="muted" style="text-align:center;">Modèle interne SATOSHI INTELLIGENCE — vos données restent sur votre appareil (loi n° 2013-450).</p>
+</main>
+
+<script>
+"use strict";
+/* Page 100 % locale : aucun envoi automatique, aucune ressource externe, aucun secret.
+   Le score est IDENTIQUE au moteur serveur (produits/services/audit-b/moteur_score.py) :
+   normalisation /102 + ponderation par data-p + arrondi bancaire (demi vers pair). */
+var POIDS={repondre:3,rate:3,impayes:3,chiffres:3,stock:2,repete:2,rapports:2,attente:2};
+var SOMME_POIDS=20, BUDGET=[1,3,4,2], BRUT_MAX=102, SEUIL_CHAUD=65, SEUIL_TIEDE=40;
+var PRIO=[["repondre","Agent IA & Bot WhatsApp","à partir de 150 000 FCFA + 25 000/mois",3],
+ ["rate","Agent IA & Bot WhatsApp","à partir de 150 000 FCFA + 25 000/mois",3],
+ ["impayes","Automatisation des relances d'impayés","à partir de 75 000 FCFA",3],
+ ["chiffres","Analyse de données & aide à la décision","à partir de 200 000 FCFA",3],
+ ["stock","Tableau de bord automatisé","à partir de 150 000 FCFA",2],
+ ["repete","Automatisation des processus","à partir de 75 000 FCFA par automatisation",2],
+ ["rapports","Tableau de bord automatisé","à partir de 150 000 FCFA",2],
+ ["attente","Agent IA & Bot WhatsApp","à partir de 150 000 FCFA + 25 000/mois",2]];
+var RECO_DEFAUT=["Automatisation des processus (à préciser lors de l'audit)","à partir de 75 000 FCFA"];
+var TEL_SATOSHI="2250747843875"; /* le lien ouvre WhatsApp vers ce numero ; aucun envoi de la page */
+
+function $(id){return document.getElementById(id);}
+function roundHalfEven(x){var f=Math.floor(x),d=x-f;if(d>0.5)return f+1;if(d<0.5)return f;return (f%2===0)?f:f+1;}
+function pointsTaille(e){return e>=10?12:(e>=3?8:4);}
+function coches(id){return Array.prototype.map.call(document.querySelectorAll("#"+id+" .chip.on"),function(c){return c.dataset.v;});}
+function initChips(id){document.querySelectorAll("#"+id+" .chip").forEach(function(c){c.addEventListener("click",function(){c.classList.toggle("on");});});}
+initChips("outils");initChips("diffs");
+
+function calculerScore(f){
+  var vus=[],diffs=f.difficultes.filter(function(d){if(POIDS[d]&&vus.indexOf(d)<0){vus.push(d);return true;}return false;});
+  var sommeP=diffs.reduce(function(a,d){return a+POIDS[d];},0);
+  var pDiff=roundHalfEven(30*sommeP/SOMME_POIDS);
+  var brut=pDiff+pointsTaille(Number(f.effectif))+Number(f.clients)*4+Number(f.heures)*4+Number(f.urgence)*4+Number(f.budget)*4;
+  var score=Math.max(0,Math.min(100,roundHalfEven(brut*100/BRUT_MAX)));
+  var prio=null;
+  if(diffs.length){
+    var ordre=Object.keys(POIDS);
+    prio=diffs.slice().sort(function(a,b){return (POIDS[b]-POIDS[a])||(ordre.indexOf(a)-ordre.indexOf(b));})[0];
+  }
+  var reco=null;
+  for(var i=0;i<PRIO.length;i++){if(PRIO[i][0]===prio){reco=PRIO[i];break;}}
+  var defaut=!reco; if(defaut){reco=[prio].concat(RECO_DEFAUT);}
+  return {score:score,brut:brut,somme_poids:sommeP,difficultes:diffs,prioritaire:prio,
+          offre:reco[1],prix:reco[2],par_defaut:defaut};
+}
+
+function analyser(){
+  var f={nom:$("nom").value||"[Nom]",entreprise:$("entreprise").value||"[Entreprise]",
+    activite:$("activite").value,tel:"",effectif:$("effectif").value,clients:$("clients").value,
+    outils:coches("outils"),difficultes:coches("diffs"),heures:$("heures").value,
+    urgence:$("urgence").value,budget:$("budget").value};
+  var r=calculerScore(f);
+  var q,cls;
+  if(r.score>=SEUIL_CHAUD){q="PROSPECT CHAUD — à rappeler aujourd'hui";cls="chaud";}
+  else if(r.score>=SEUIL_TIEDE){q="PROSPECT TIÈDE — à relancer cette semaine";cls="tiede";}
+  else {q="PROSPECT FROID — relance douce";cls="froid";}
+  $("resultat").style.display="block";
+  $("scoreVal").textContent=r.score;
+  $("barre").style.width=r.score+"%";
+  $("qualif").innerHTML='<span class="badge '+cls+'">'+q+'</span>';
+  $("reco").innerHTML="<b>Ce qu'il nous faut regarder :</b> "+r.offre+"<br><b>Prix indicatif :</b> "+r.prix+
+    "<br><b>Difficultés cochées :</b> "+(r.difficultes.length?r.difficultes.length+" sur 8":"aucune");
+  $("recap").value=recapitulatif(f,r);
+  $("noteEnvoi").textContent="Rien n'a été envoyé. Appuyez sur « Envoyer sur WhatsApp » pour nous transmettre ce récapitulatif.";
+}
+
+function recapitulatif(f,r){
+  var lignes=["AUDIT GRATUIT — SATOSHI SERVICES",
+    "Nom : "+f.nom, "Entreprise : "+f.entreprise, "Activité : "+(f.activite||"—"),
+    "Effectif : "+f.effectif, "Clients/jour : "+f.clients, "Heures perdues/semaine : "+f.heures,
+    "Urgence : "+f.urgence, "Budget : "+f.budget,
+    "Outils : "+(f.outils.length?f.outils.join(", "):"aucun"),
+    "Difficultés : "+(r.difficultes.length?r.difficultes.join(", "):"aucune"),
+    "Score : "+r.score+"/100", "Recommandation : "+r.offre+" ("+r.prix+")"];
+  return lignes.join("\n");
+}
+
+function envoyerWhatsApp(){
+  var texte=$("recap").value;
+  var lien="https://wa.me/"+TEL_SATOSHI+"?text="+encodeURIComponent(texte);
+  window.open(lien,"_blank");
+}
+function copier(){
+  var t=$("recap");t.removeAttribute("readonly");t.select();
+  try{document.execCommand("copy");}catch(e){}
+  t.setAttribute("readonly","readonly");
+  $("noteEnvoi").textContent="Récapitulatif copié. Collez-le dans WhatsApp si vous préférez.";
+}
+</script>
+</body>
+</html>
