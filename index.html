@@ -8,14 +8,19 @@
   :root{--bleu:#0b3d91;--bleu2:#1565c0;--vert:#00a86b;--gris:#f4f6fa;--bord:#cfd8e6;}
   *{box-sizing:border-box;}
   body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--gris);color:#12203a;}
-  header{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;padding:18px 16px;}
+  header{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;padding:16px;}
   header h1{margin:0;font-size:18px;}
   header p{margin:6px 0 0;font-size:13px;opacity:.92;}
+  .prog{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--bord);padding:8px 14px;}
+  .prog .t{font-size:12px;color:#5b6b85;margin-bottom:5px;}
+  .prog .b{height:8px;background:#e6eefc;border-radius:6px;overflow:hidden;}
+  .prog .b span{display:block;height:100%;background:var(--vert);width:0;transition:width .3s;}
   main{max-width:640px;margin:0 auto;padding:14px;}
   .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(10,30,80,.07);}
   .card h2{font-size:15px;margin:0 0 10px;color:var(--bleu);}
   label{display:block;font-size:13px;margin:10px 0 4px;font-weight:600;}
-  input[type=text],select{width:100%;padding:12px;border:1px solid var(--bord);border-radius:10px;font-size:16px;background:#fff;}
+  input[type=text],select,textarea{width:100%;padding:12px;border:1px solid var(--bord);border-radius:10px;font-size:16px;background:#fff;font-family:inherit;}
+  textarea{min-height:70px;resize:vertical;}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
   .chip{border:1px solid var(--bord);background:#fff;border-radius:20px;padding:10px 14px;font-size:14px;cursor:pointer;user-select:none;}
   .chip.on{background:var(--bleu);color:#fff;border-color:var(--bleu);}
@@ -27,7 +32,11 @@
   .badge{display:inline-block;padding:6px 13px;border-radius:20px;font-weight:700;font-size:14px;}
   .chaud{background:#ffe1e1;color:#b30000;}.tiede{background:#fff4d6;color:#8a6100;}.froid{background:#e6eefc;color:#334e7d;}
   .reco{background:var(--gris);border-left:4px solid var(--vert);padding:12px;border-radius:8px;margin-top:10px;}
-  textarea{width:100%;height:170px;font-size:13px;padding:10px;border:1px solid var(--bord);border-radius:10px;}
+  .explication{background:#fbfcfe;border:1px solid var(--bord);border-radius:8px;padding:10px;margin-top:10px;font-size:13px;}
+  .explication div{display:flex;justify-content:space-between;padding:2px 0;}
+  .explication b{color:var(--bleu);}
+  .consent{display:flex;gap:9px;align-items:flex-start;background:#fff8e6;border:1px solid #ffe2a3;border-radius:10px;padding:11px;font-size:13px;margin-top:10px;}
+  .consent input{margin-top:2px;width:18px;height:18px;}
   .muted{font-size:12px;color:#5b6b85;}
   .bar{height:10px;background:#e6eefc;border-radius:6px;overflow:hidden;margin-top:6px;}
   .bar span{display:block;height:100%;background:var(--vert);width:0;transition:width .3s;}
@@ -38,13 +47,14 @@
   <h1>Audit gratuit express — SATOSHI SERVICES</h1>
   <p>L'IA qui travaille pour vous · 07 47 84 38 75 · @satoshiservices</p>
 </header>
+<div class="prog"><div class="t" id="progT">Progression : 0 / 0</div><div class="b"><span id="progB"></span></div></div>
 <main>
   <div class="card">
     <h2>Bienvenue</h2>
-    <p style="font-size:14px;margin:0 0 6px;">10 questions, 2 minutes. À la fin, vous verrez votre résultat et pourrez
+    <p style="font-size:14px;margin:0 0 6px;">Quelques questions, 3 minutes. À la fin, vous verrez votre résultat et pourrez
     nous l'envoyer d'un seul geste sur WhatsApp.</p>
     <p class="muted">Vos réponses <b>restent sur votre téléphone</b> : rien n'est envoyé tant que vous ne cliquez pas sur
-    « Envoyer sur WhatsApp ». Données à usage commercial uniquement (loi n° 2013-450).</p>
+    « Envoyer sur WhatsApp ».</p>
   </div>
 
   <div class="card">
@@ -52,10 +62,14 @@
     <label>Nom et prénoms</label><input type="text" id="nom" placeholder="Ex. Kouassi Aya">
     <label>Entreprise</label><input type="text" id="entreprise" placeholder="Ex. Boutique Aya Mode">
     <label>Activité</label><input type="text" id="activite" placeholder="Ex. vente de vêtements">
+    <label>Numéro WhatsApp (pour vous recontacter)</label><input type="text" id="tel" placeholder="Ex. 07 00 00 00 00">
+    <label>Quartier / commune</label><input type="text" id="quartier" placeholder="Ex. Abobo">
   </div>
 
   <div class="card">
-    <h2>2. Votre taille</h2>
+    <h2>2. Votre activité</h2>
+    <label>Depuis combien de temps existe l'entreprise ?</label>
+    <select id="anciennete"><option value="moins d'1 an">Moins d'1 an</option><option value="1 à 3 ans">1 à 3 ans</option><option value="3 à 5 ans">3 à 5 ans</option><option value="plus de 5 ans">Plus de 5 ans</option></select>
     <label>Personnes qui travaillent</label>
     <select id="effectif"><option value="1">1 (seul)</option><option value="3">2 à 5</option><option value="10">6 à 20</option><option value="25">plus de 20</option></select>
     <label>Clients par jour (environ)</label>
@@ -84,6 +98,8 @@
       <div class="chip" data-v="chiffres" data-p="3">Je ne vois pas clair dans mes chiffres</div>
       <div class="chip" data-v="attente" data-p="2">Mes clients attendent trop la réponse</div>
     </div>
+    <label>Quelle est LA tâche qui vous fait perdre le plus de temps ?</label>
+    <input type="text" id="tache" placeholder="Ex. noter les dettes des clients">
   </div>
 
   <div class="card">
@@ -96,6 +112,12 @@
     <select id="budget"><option value="1">moins de 100 000 FCFA</option><option value="3">100 000 à 500 000 FCFA</option><option value="4">plus de 500 000 FCFA</option><option value="2">À discuter</option></select>
   </div>
 
+  <div class="card">
+    <h2>6. Votre objectif</h2>
+    <label>À quoi ressemblerait votre succès dans 3 mois ?</label>
+    <textarea id="succes" placeholder="Ex. ne plus oublier les dettes et vendre plus vite"></textarea>
+  </div>
+
   <div class="card"><button class="go" onclick="analyser()">Voir mon résultat</button></div>
 
   <div class="card" id="resultat">
@@ -105,6 +127,12 @@
     <div class="bar"><span id="barre"></span></div>
     <p id="qualif" style="margin-top:12px;"></p>
     <div class="reco" id="reco"></div>
+    <div class="explication" id="explication"></div>
+    <div class="consent">
+      <input type="checkbox" id="consent">
+      <label for="consent" style="margin:0;font-weight:400;">J'accepte que mes réponses servent à me recontacter
+      (usage commercial uniquement, loi n° 2013-450). Rien n'est envoyé sans mon geste.</label>
+    </div>
     <label>Récapitulatif à nous envoyer</label>
     <textarea id="recap" readonly></textarea>
     <button class="wa" onclick="envoyerWhatsApp()">Envoyer sur WhatsApp</button>
@@ -119,9 +147,10 @@
 "use strict";
 /* Page 100 % locale : aucun envoi automatique, aucune ressource externe, aucun secret.
    Le score est IDENTIQUE au moteur serveur (produits/services/audit-b/moteur_score.py) :
-   normalisation /102 + ponderation par data-p + arrondi bancaire (demi vers pair). */
+   normalisation /102 + ponderation par data-p + arrondi bancaire (demi vers pair).
+   Les questions qualitatives (quartier, anciennete, tache, succes) n'entrent PAS dans le score. */
 var POIDS={repondre:3,rate:3,impayes:3,chiffres:3,stock:2,repete:2,rapports:2,attente:2};
-var SOMME_POIDS=20, BUDGET=[1,3,4,2], BRUT_MAX=102, SEUIL_CHAUD=65, SEUIL_TIEDE=40;
+var SOMME_POIDS=20, BRUT_MAX=102, SEUIL_CHAUD=65, SEUIL_TIEDE=40;
 var PRIO=[["repondre","Agent IA & Bot WhatsApp","à partir de 150 000 FCFA + 25 000/mois",3],
  ["rate","Agent IA & Bot WhatsApp","à partir de 150 000 FCFA + 25 000/mois",3],
  ["impayes","Automatisation des relances d'impayés","à partir de 75 000 FCFA",3],
@@ -132,19 +161,40 @@ var PRIO=[["repondre","Agent IA & Bot WhatsApp","à partir de 150 000 FCFA + 25 
  ["attente","Agent IA & Bot WhatsApp","à partir de 150 000 FCFA + 25 000/mois",2]];
 var RECO_DEFAUT=["Automatisation des processus (à préciser lors de l'audit)","à partir de 75 000 FCFA"];
 var TEL_SATOSHI="2250747843875"; /* le lien ouvre WhatsApp vers ce numero ; aucun envoi de la page */
+var HEURES_TXT={1:"moins de 5 h",2:"5 à 15 h",3:"15 à 30 h",4:"plus de 30 h"};
+var HEURES_REP={1:3,2:10,3:22,4:35}; /* valeur representative d'une tranche, pour un ORDRE de grandeur */
+var URGENCE_TXT={1:"pas pressé",2:"dans le mois",3:"tout de suite"};
+var BUDGET_TXT={1:"moins de 100 000 FCFA",2:"à discuter",3:"100 000 à 500 000 FCFA",4:"plus de 500 000 FCFA"};
 
 function $(id){return document.getElementById(id);}
 function roundHalfEven(x){var f=Math.floor(x),d=x-f;if(d>0.5)return f+1;if(d<0.5)return f;return (f%2===0)?f:f+1;}
 function pointsTaille(e){return e>=10?12:(e>=3?8:4);}
 function coches(id){return Array.prototype.map.call(document.querySelectorAll("#"+id+" .chip.on"),function(c){return c.dataset.v;});}
-function initChips(id){document.querySelectorAll("#"+id+" .chip").forEach(function(c){c.addEventListener("click",function(){c.classList.toggle("on");});});}
+function initChips(id){document.querySelectorAll("#"+id+" .chip").forEach(function(c){c.addEventListener("click",function(){c.classList.toggle("on");majProgression();});});}
 initChips("outils");initChips("diffs");
+
+/* --- Barre de progression --- */
+var CHAMPS=["nom","entreprise","activite","tel","quartier","anciennete","effectif","clients","heures","urgence","budget","tache","succes"];
+function majProgression(){
+  var faits=0, total=CHAMPS.length+2;
+  CHAMPS.forEach(function(id){var e=$(id);if(e&&String(e.value||"").trim()!=="")faits++;});
+  if(coches("outils").length)faits++;
+  if(coches("diffs").length)faits++;
+  var p=$("progT"), b=$("progB");
+  if(p){p.textContent="Progression : "+faits+" / "+total;}
+  if(b){b.style.width=Math.round(faits/total*100)+"%";}
+}
+document.addEventListener("input",majProgression);
+document.addEventListener("change",majProgression);
+majProgression();
 
 function calculerScore(f){
   var vus=[],diffs=f.difficultes.filter(function(d){if(POIDS[d]&&vus.indexOf(d)<0){vus.push(d);return true;}return false;});
   var sommeP=diffs.reduce(function(a,d){return a+POIDS[d];},0);
   var pDiff=roundHalfEven(30*sommeP/SOMME_POIDS);
-  var brut=pDiff+pointsTaille(Number(f.effectif))+Number(f.clients)*4+Number(f.heures)*4+Number(f.urgence)*4+Number(f.budget)*4;
+  var pTaille=pointsTaille(Number(f.effectif));
+  var pClients=Number(f.clients)*4, pHeures=Number(f.heures)*4, pUrg=Number(f.urgence)*4, pBud=Number(f.budget)*4;
+  var brut=pDiff+pTaille+pClients+pHeures+pUrg+pBud;
   var score=Math.max(0,Math.min(100,roundHalfEven(brut*100/BRUT_MAX)));
   var prio=null;
   if(diffs.length){
@@ -155,14 +205,17 @@ function calculerScore(f){
   for(var i=0;i<PRIO.length;i++){if(PRIO[i][0]===prio){reco=PRIO[i];break;}}
   var defaut=!reco; if(defaut){reco=[prio].concat(RECO_DEFAUT);}
   return {score:score,brut:brut,somme_poids:sommeP,difficultes:diffs,prioritaire:prio,
-          offre:reco[1],prix:reco[2],par_defaut:defaut};
+          offre:reco[1],prix:reco[2],par_defaut:defaut,
+          detail:{difficulte:pDiff,taille:pTaille,clients:pClients,heures:pHeures,urgence:pUrg,budget:pBud}};
 }
 
 function analyser(){
+  majProgression();
   var f={nom:$("nom").value||"[Nom]",entreprise:$("entreprise").value||"[Entreprise]",
-    activite:$("activite").value,tel:"",effectif:$("effectif").value,clients:$("clients").value,
+    activite:$("activite").value,tel:$("tel").value,quartier:$("quartier").value,
+    anciennete:$("anciennete").value,effectif:$("effectif").value,clients:$("clients").value,
     outils:coches("outils"),difficultes:coches("diffs"),heures:$("heures").value,
-    urgence:$("urgence").value,budget:$("budget").value};
+    urgence:$("urgence").value,budget:$("budget").value,tache:$("tache").value,succes:$("succes").value};
   var r=calculerScore(f);
   var q,cls;
   if(r.score>=SEUIL_CHAUD){q="PROSPECT CHAUD — à rappeler aujourd'hui";cls="chaud";}
@@ -173,26 +226,50 @@ function analyser(){
   $("barre").style.width=r.score+"%";
   $("qualif").innerHTML='<span class="badge '+cls+'">'+q+'</span>';
   $("reco").innerHTML="<b>Ce qu'il nous faut regarder :</b> "+r.offre+"<br><b>Prix indicatif :</b> "+r.prix+
-    "<br><b>Difficultés cochées :</b> "+(r.difficultes.length?r.difficultes.length+" sur 8":"aucune");
+    "<br><b>Difficultés cochées :</b> "+r.difficultes.length+" sur 8";
+
+  /* --- Explication du score : factuelle, aucune promesse --- */
+  var h=Number(f.heures), hMois=Math.round(HEURES_REP[h]*4.33);
+  $("explication").innerHTML=
+    "<b>D'où vient ce score ?</b>"+
+    "<div><span>Vos difficultés</span><span>"+r.detail.difficulte+" / 30</span></div>"+
+    "<div><span>Taille de l'entreprise</span><span>"+r.detail.taille+" / 12</span></div>"+
+    "<div><span>Nombre de clients</span><span>"+r.detail.clients+" / 16</span></div>"+
+    "<div><span>Heures perdues</span><span>"+r.detail.heures+" / 16</span></div>"+
+    "<div><span>Urgence</span><span>"+r.detail.urgence+" / 12</span></div>"+
+    "<div><span>Budget</span><span>"+r.detail.budget+" / 16</span></div>"+
+    "<div style='margin-top:6px;color:#5b6b85;'>Temps perdu : <b>"+HEURES_TXT[h]+"</b> par semaine, "+
+    "soit environ <b>"+hMois+" heures par mois</b> (environ "+Math.max(1,Math.round(hMois/8))+" journées de travail). "+
+    "Ce que l'automatisation peut vous rendre sera confirmé lors de l'audit : rien n'est promis ici.</div>";
+
   $("recap").value=recapitulatif(f,r);
-  $("noteEnvoi").textContent="Rien n'a été envoyé. Appuyez sur « Envoyer sur WhatsApp » pour nous transmettre ce récapitulatif.";
+  $("noteEnvoi").textContent="Rien n'a été envoyé. Cochez la case de consentement, puis appuyez sur « Envoyer sur WhatsApp ».";
 }
 
 function recapitulatif(f,r){
-  var lignes=["AUDIT GRATUIT — SATOSHI SERVICES",
+  var outils = f.outils.length ? f.outils.join(", ") : "aucun";
+  var diffs  = r.difficultes.length ? r.difficultes.join(", ") : "aucune";
+  var L=["AUDIT GRATUIT — SATOSHI SERVICES",
     "Nom : "+f.nom, "Entreprise : "+f.entreprise, "Activité : "+(f.activite||"—"),
-    "Effectif : "+f.effectif, "Clients/jour : "+f.clients, "Heures perdues/semaine : "+f.heures,
-    "Urgence : "+f.urgence, "Budget : "+f.budget,
-    "Outils : "+(f.outils.length?f.outils.join(", "):"aucun"),
-    "Difficultés : "+(r.difficultes.length?r.difficultes.join(", "):"aucune"),
+    "WhatsApp : "+(f.tel||"—"), "Quartier : "+(f.quartier||"—"),
+    "Ancienneté : "+f.anciennete, "Effectif : "+f.effectif, "Clients/jour : "+f.clients,
+    "Heures perdues/semaine : "+HEURES_TXT[Number(f.heures)], "Urgence : "+URGENCE_TXT[Number(f.urgence)],
+    "Budget : "+BUDGET_TXT[Number(f.budget)],
+    "Outils : "+outils,
+    "Difficultés : "+diffs,
+    "Tâche la plus coûteuse : "+(f.tache||"—"),
+    "Objectif à 3 mois : "+(f.succes||"—"),
     "Score : "+r.score+"/100", "Recommandation : "+r.offre+" ("+r.prix+")"];
-  return lignes.join("\n");
+  return L.join("\n");
 }
 
 function envoyerWhatsApp(){
+  if(!$("consent").checked){
+    $("noteEnvoi").textContent="Merci de cocher la case de consentement avant d'envoyer.";
+    return;
+  }
   var texte=$("recap").value;
-  var lien="https://wa.me/"+TEL_SATOSHI+"?text="+encodeURIComponent(texte);
-  window.open(lien,"_blank");
+  window.open("https://wa.me/"+TEL_SATOSHI+"?text="+encodeURIComponent(texte),"_blank");
 }
 function copier(){
   var t=$("recap");t.removeAttribute("readonly");t.select();
